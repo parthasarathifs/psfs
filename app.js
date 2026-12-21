@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Parthasarathi Panda — site scripts
+   Parthasarathi Financial Services — site scripts
    ========================================================================== */
 
 const WA_NUMBER = '917609952853';
@@ -61,7 +61,7 @@ function initPreloader() {
   const finish = () => {
     if (done) return;
     done = true;
-    setTimeout(() => root.classList.add('loaded'), Math.max(0, 900 - (performance.now() - start)));
+    setTimeout(() => root.classList.add('loaded'), Math.max(0, 3400 - (performance.now() - start)));
     try { sessionStorage.setItem('psfs-seen', '1'); } catch (e) {}
   };
   if (document.readyState === 'complete') finish();
@@ -491,11 +491,17 @@ function initSpotlight() {
   if (!matchMedia('(hover: hover)').matches) return;
   document.querySelectorAll('.card').forEach(card => {
     card.classList.add('spot');
+    let st = false;
     card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', e.clientX - r.left + 'px');
-      card.style.setProperty('--my', e.clientY - r.top + 'px');
-    });
+      if (st) return; st = true;
+      const cx = e.clientX, cy = e.clientY;
+      requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', cx - r.left + 'px');
+        card.style.setProperty('--my', cy - r.top + 'px');
+        st = false;
+      });
+    }, { passive: true });
     card.addEventListener('pointerleave', () => card.style.setProperty('--my', '-100%'));
   });
 }
@@ -505,11 +511,17 @@ function initTilt() {
   const card = $('hero-card');
   if (REDUCED_MOTION || !matchMedia('(hover: hover) and (min-width: 861px)').matches) return;
   const hero = $('top');
+  let tt = false;
   hero.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
-    const dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-    card.style.transform = `perspective(900px) rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg)`;
-  });
+    if (tt) return; tt = true;
+    const cx = e.clientX, cy = e.clientY;
+    requestAnimationFrame(() => {
+      const r = card.getBoundingClientRect();
+      const dx = (cx - (r.left + r.width / 2)) / innerWidth;
+      const dy = (cy - (r.top + r.height / 2)) / innerHeight;
+      card.style.transform = `perspective(900px) rotateY(${dx * 10}deg) rotateX(${-dy * 10}deg)`;
+      tt = false;
+    });
+  }, { passive: true });
   hero.addEventListener('pointerleave', () => { card.style.transform = ''; });
 }

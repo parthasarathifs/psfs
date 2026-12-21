@@ -63,19 +63,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="modern.css" />
+  <link rel="stylesheet" href="extras.css" />
   <script>
     // Show the loading screen only on the first page view of a visit
     try { if (!sessionStorage.getItem('psfs-seen')) document.documentElement.classList.add('preload'); } catch (e) {}
+    try { if (localStorage.getItem('psfs-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
   </script>
 </head>
 <body>
 
   <div class="preloader" aria-hidden="true">
-    <div class="pl-mark">
+    <div class="pl-mark"><svg class="pl-curve" viewBox="0 0 360 124" aria-hidden="true"><path pathLength="1" d="M14.0 112.0 L19.5 111.5 L25.1 111.1 L30.6 110.6 L36.1 110.0 L41.7 109.5 L47.2 108.9 L52.7 108.4 L58.3 107.8 L63.8 107.1 L69.3 106.5 L74.9 105.8 L80.4 105.1 L85.9 104.4 L91.5 103.6 L97.0 102.9 L102.5 102.1 L108.1 101.2 L113.6 100.4 L119.1 99.5 L124.7 98.5 L130.2 97.5 L135.7 96.5 L141.3 95.5 L146.8 94.4 L152.3 93.3 L157.9 92.1 L163.4 90.9 L168.9 89.7 L174.5 88.4 L180.0 87.0 L185.5 85.6 L191.1 84.2 L196.6 82.7 L202.1 81.1 L207.7 79.5 L213.2 77.8 L218.7 76.1 L224.3 74.3 L229.8 72.4 L235.3 70.4 L240.9 68.4 L246.4 66.3 L251.9 64.2 L257.5 61.9 L263.0 59.6 L268.5 57.2 L274.1 54.6 L279.6 52.0 L285.1 49.3 L290.7 46.5 L296.2 43.6 L301.7 40.6 L307.3 37.5 L312.8 34.2 L318.3 30.8 L323.9 27.3 L329.4 23.7 L334.9 20.0 L340.5 16.0 L346.0 12.0 "/><rect class="d" style="--i:0" x="10.8" y="108.8" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:1" x="41" y="106" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:2" x="71.2" y="102.7" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:3" x="101.3" y="98.6" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:4" x="131.5" y="93.5" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:5" x="161.7" y="87.4" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:6" x="191.9" y="79.9" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:7" x="222.1" y="70.7" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:8" x="252.3" y="59.5" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:9" x="282.4" y="45.9" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:10" x="312.6" y="29.2" width="6.4" height="6.4" rx="3.2"/><rect class="d" style="--i:11" x="340" y="6" width="12" height="12" rx="6"/></svg>
       <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="46"/></svg>
       <span>P</span>
     </div>
-    <p>Parthasarathi<small>Financial Services</small></p>
+    <p class="pl-name" aria-hidden="true"><span class="pl-letters"><i style="--n:0">P</i><i style="--n:1">a</i><i style="--n:2">r</i><i style="--n:3">t</i><i style="--n:4">h</i><i style="--n:5">a</i><i style="--n:6">s</i><i style="--n:7">a</i><i style="--n:8">r</i><i style="--n:9">a</i><i style="--n:10">t</i><i style="--n:11">h</i><i style="--n:12">i</i></span><small>Financial Services</small></p>
+    <div class="pl-rule"></div>
+    <div class="pl-words"><span>Plan</span><span>Invest</span><span>Grow</span></div>
   </div>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -113,6 +118,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><i class="bi bi-moon-stars-fill t-moon"></i><i class="bi bi-sun-fill t-sun"></i></button>
         <a href="#contact" class="btn btn-gold btn-sm">Book a free call</a>
         <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
           <i class="bi bi-list"></i>
@@ -198,6 +204,53 @@
       </div>
     </div>
 
+    <!-- Goal planner (illustration) -->
+    <section class="gp" id="plan" aria-labelledby="gp-title">
+      <div class="container">
+        <div class="gp-card">
+          <p class="eyebrow">Try it in 10 seconds</p>
+          <h2 class="gp-sentence" id="gp-title">
+            <span class="gp-line">I want</span>
+            <label class="gp-pill"><span class="sr-only">Target amount</span>
+              <select id="gp-amount">
+                <option value="500000">₹5 lakh</option><option value="1000000">₹10 lakh</option><option value="2500000" selected>₹25 lakh</option>
+                <option value="5000000">₹50 lakh</option><option value="10000000">₹1 crore</option><option value="20000000">₹2 crore</option><option value="50000000">₹5 crore</option>
+              </select></label>
+            <span class="gp-line">for</span>
+            <label class="gp-pill"><span class="sr-only">Goal</span>
+              <select id="gp-goal">
+                <option value="my child's education" selected>my child's education</option><option value="my dream home">my dream home</option>
+                <option value="my retirement">my retirement</option><option value="a family wedding">a family wedding</option>
+                <option value="a new car">a new car</option><option value="long-term wealth">long-term wealth</option>
+              </select></label>
+            <span class="gp-line">in</span>
+            <label class="gp-pill gp-pill-s"><span class="sr-only">Years</span>
+              <select id="gp-years">
+                <option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="10" selected>10</option>
+                <option value="15">15</option><option value="20">20</option><option value="25">25</option><option value="30">30</option>
+              </select></label>
+            <span class="gp-line">years.</span>
+          </h2>
+
+          <div class="gp-out">
+            <div class="gp-result" aria-live="polite">
+              <small>You could aim to invest about</small>
+              <strong><span id="gp-sip">₹0</span><em> a month</em></strong>
+              <div class="gp-split" aria-hidden="true"><i id="gp-bar-inv"></i><i id="gp-bar-gain"></i></div>
+              <p class="gp-legend"><span><b class="dot-inv"></b> You invest <span id="gp-inv">₹0</span></span><span><b class="dot-gain"></b> Assumed growth <span id="gp-gain">₹0</span></span></p>
+            </div>
+            <div class="gp-side">
+              <p class="gp-label">If the fund grows at an assumed</p>
+              <div class="gp-rates" role="group" aria-label="Assumed yearly growth">
+                <button type="button" data-r="8">8%</button><button type="button" data-r="10" class="on">10%</button><button type="button" data-r="12">12%</button>
+              </div>
+              <a class="btn btn-gold" id="gp-wa" href="#" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Plan this with me</a>
+            </div>
+          </div>
+          <p class="fineprint"><i class="bi bi-info-circle"></i> For illustration only. Assumed yearly growth, not a promise or a forecast. Actual returns can be lower and can be negative. Mutual fund investments are subject to market risks; read all scheme-related documents carefully.</p>
+        </div>
+      </div>
+    </section>
     <!-- Trust strip -->
     <section class="trust" aria-label="Why investors trust this process">
       <div class="container trust-grid">
@@ -440,6 +493,39 @@
       </div>
     </section>
 
+    <!-- Wealth journey (scroll story, illustration) -->
+    <section class="journey" id="journey" aria-labelledby="jr-title">
+      <div class="journey-pin">
+        <div class="container">
+          <header class="section-head">
+            <p class="eyebrow">A 25-year illustration</p>
+            <h2 id="jr-title">The wealth journey of one monthly SIP</h2>
+            <p>₹10,000 a month, every month, at an assumed 12% a year. Keep scrolling to watch time do its work.</p>
+          </header>
+          <div class="jr-stage">
+            <svg class="jr-chart" viewBox="0 0 800 340" role="img" aria-label="Chart: money invested compared with assumed value of a ₹10,000 monthly SIP over 25 years">
+              <defs>
+                <linearGradient id="jrFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b867" stop-opacity=".5"/><stop offset="1" stop-color="#d9b867" stop-opacity="0"/></linearGradient>
+              </defs>
+              <g class="jr-grid"></g>
+              <path class="jr-inv-area" fill="rgba(120,140,175,.18)"/>
+              <path class="jr-inv" fill="none" stroke="#8798b5" stroke-width="2" stroke-dasharray="5 5"/>
+              <path class="jr-area" fill="url(#jrFill)"/>
+              <path class="jr-line" fill="none" stroke="#d9b867" stroke-width="3.5" stroke-linecap="round"/>
+              <g class="jr-marks"></g>
+              <circle class="jr-dot" r="7" fill="#f0d48a"/>
+            </svg>
+            <div class="jr-readout" aria-live="off">
+              <div class="jr-year"><small>Year</small><strong id="jr-y">0</strong></div>
+              <div class="jr-fig"><small>You invested</small><strong id="jr-inv">₹0</strong></div>
+              <div class="jr-fig jr-gold"><small>Assumed value</small><strong id="jr-val">₹0</strong></div>
+            </div>
+            <p class="jr-story" id="jr-story">Start small. A habit matters more than the amount.</p>
+          </div>
+          <p class="fineprint center"><i class="bi bi-info-circle"></i> For illustration only. The 12% a year is an assumption, not a promise or a forecast. Actual returns vary, can be lower and can be negative, especially in the short term. Mutual fund investments are subject to market risks.</p>
+        </div>
+      </div>
+    </section>
     <!-- Readiness check -->
     <section class="section section-alt" id="check">
       <div class="container narrow">
@@ -901,5 +987,7 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="modern.js" defer></script>
+  <script src="extras.js" defer></script>
 </body>
 </html>
